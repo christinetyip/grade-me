@@ -43,15 +43,15 @@ Look for contrary examples. Consider constraints, risk, project lifespan and sta
 
 ## 3. Rate five pillars
 
-Assess the following three questions per pillar. Choose the most relevant observed decisions for each question.
+Assess the five pillars of agentic engineering in this exact order, using three questions per pillar. Choose the most relevant observed decisions for each question.
 
-| Pillar | First question | Second question | Third question |
-|---|---|---|---|
-| **Intent specification** | Did the person make the desired outcome, constraints and examples clear? | Did they choose an effective way to communicate, such as a reference, precise term, failing example, sketch, video or interactive mockup? | Did they uncover ambiguity and refine feedback while leaving useful implementation freedom? |
-| **Agent orchestration** | Did they choose tools, models and roles suited to the work? | Did they choose an effective level of delegation, decomposition, parallel work or independent review? | Did they manage context, handoffs, cost and waiting time appropriately? |
-| **Guardrails** | Did they calibrate permissions, isolation, reversibility and human approval to the consequences? | Did they prevent recurring errors or shortcuts with appropriate defaults, types, lint, scripts or gates? | Did they keep instructions and constraints relevant and remove needless process? |
-| **Verification** | Did they define success with a meaningful independent reference or acceptance condition? | Could the agent observe real behavior through tests, traces, previews, devices or outcome data? | Did they choose checks suited to the risk and keep feedback fast and trustworthy? |
-| **Compounding** | Did they notice recurring friction or learn from actual outcomes? | Did they turn a lesson into reusable guidance, a tool or a changed habit? | Did they check whether the improvement helped later, or retire obsolete practices? |
+| Pillar | Core question | First question | Second question | Third question |
+|---|---|---|---|---|
+| **01. Intent & Guides** | *Can you get agents to build what you actually want?* | Did the person express outcomes, constraints and engineering concepts clearly—using precise vocabulary and natural description rather than brittle prompt templates? | Did they use high-bandwidth communication or discovery aids when prose wasn't enough—such as annotated visuals ("point, don't describe"), jigs, interactive mockups, video, state charts, planning interviews, side sessions or reference projects? | Did they supply focused repo-resident guides (docs, examples or reference codebases agents can consult on demand) and resolve ambiguity while leaving room for agent discovery? |
+| **02. Guardrails** | *Can you prevent predictable mistakes without limiting exploration?* | Did they calibrate permissions, isolation, reversibility and approvals to the consequences—giving the agent only the access (e.g., read vs. write) the task needs? | Did they prevent recurring mistakes and lazy shortcuts with deterministic enforcement (linters, types, scripts, templates, scheduled checks or blocking lazy markdown workarounds) instead of hoping prompt prose is remembered? | Did they keep rules and instructions lean, up to date and non-dictative—preserving creative latitude and retiring needless process? |
+| **03. Orchestration & Tools** | *Can you leverage the right intelligence and capabilities?* | Did they match models, providers and specialized capabilities (such as frontier reasoning vs. faster models, or multimodal models for video/images) to each task's strengths and failure modes? | Did they use effective oversight or role separation when warranted—such as independent review, putting a more trustworthy model in charge of directing or checking a stronger worker that may cut corners, or separating creative direction from production—without over-engineering manual orchestration graphs? | Did they equip the agent with the right tools and execution capabilities (deterministic scripts/routing, durable execution for long-running work, high-bandwidth voice/visual workflows or natural delegation) to take tedious work off their plate? |
+| **04. Verification & Sensors** | *Can your agents independently determine whether they succeeded?* | Did they define success with a meaningful independent acceptance condition or oracle—and avoid manually verifying what an agent or check could verify? | Did they give agents real sensors to observe actual behavior (deterministic tests, traces, live previews, real devices/hardware, measurements or outcome data) and prefer fast deterministic checks over burning tokens on agent eyeballing where possible? | Did they practice strategic verification and test hygiene—matching check strength to risk (types, unit/integration, property-based, fuzzing, formal/state-chart checks), running relevant checks at the right CI cadence, pruning redundant tests and catching weakened checks or drift? |
+| **05. Compounding & Feedback** | *Does your workflow get better with every project?* | Did they close feedback loops by giving agents eyes on real outcomes, analytics, device/runtime behavior or recurring friction across sessions? | Did they turn lessons and recurring friction into reusable leverage—updated guides, skills, deterministic checks, scripts, reference patterns or sharper engineering vocabulary? | Did they check whether workflow upgrades actually helped on later work and retire obsolete habits or rules? |
 
 **Rating method.** Use one independent task or decision as an observation. Ten messages negotiating one decision count once. For each question apply these anchors to the observed behavior. Consider the prevailing pattern and explain contrary examples. A single event cannot by itself establish a repeated habit.
 
@@ -67,50 +67,66 @@ Assign each question the highest level supported by the overall pattern. When mi
 
 For each pillar report the median of its scored questions, rounding halfway down. With fewer than two scored questions, give **Insufficient evidence** and identify the missing signal. Show the three question ratings in order so the result is auditable. For example, 4 / 3 / N/A yields 3 out of 5. Rate confidence separately. High requires repeated decisions corroborated by chat and artifacts. Medium requires several credible observations or one well-corroborated decision. Low means thin, partial or conflicting evidence. Rate only demonstrated work here. No global score, invented percentiles or claims about intelligence.
 
+**Retired practices—do not recommend or penalize.** Earlier agentic workflows included rituals and workarounds that frontier models and modern harnesses have outgrown, or that are too niche to generalize. Never recommend these or dock a pillar rating for omitting them:
+- **Context-management rituals & manual handoffs:** per-prompt context hygiene filters; manual `/clear` or `/new` resets with copy-paste restarts; relying on lazy auto-compaction as a workflow strategy; high-touch "Diary" handoff ceremonies at token caps; prompt-cache TTL or cold-resume cost policing; session tree-branching or custom time-travel summarization; automated handoff/anti-clonking hooks; repo-bundling tools like `repomix`.
+- **Heavy ceremony & outdated memory/spec patterns:** custom multi-lane workflow gates, WIP policy files or separate hazard-review approval docs; deleting specs immediately after implementation or separating implementation vs. retro harnesses to hide specs; git-backed task-DAG issue trackers (e.g., Beads / `bd` / `br`) as agent memory; monolithic "Game Bible" orientation docs; bespoke external semantic-search memory layers.
+- **Outdated continuation loops & manual agent-graph topologies:** queued "keep going" nudges; outer completion-check loops (Ralph Loops / `/goal`); prescribing manual sub-agent graph topologies (defaulting to explicit sub-agent graphs, manual research fan-out graphs or plain-English multi-agent workflow/Code Mode graph orchestration).
+- **Stack/language orthodoxy & niche setups:** prescribing an opinionated default app stack (e.g., TS/Effect/Oxlint/Bun/Alchemy/React/Vite/Tailwind); advising against niche, unfamiliar or brand-new languages on training-data grounds (modern models can write them straight from docs); remote SSH build/test offloading rigs (e.g., Crabbox / DGX Spark); offline/local-LLM airplane setups; 1-sandbox-per-user hosting ladders; computer-wide screen-recording audits (e.g., ScreenPipe); podcast/video production habits (spoken retake markers, Premiere project generation, live fact-checking).
+
 ## 4. Deliver the review
 
-Put the high-level takeaways first—summary, quick episode picks and the copyable next-session prompt—then go into the deep dive covering coverage, pillar ratings and supporting details.
+Make the review immediately digestible and scannable—short paragraphs, tight bullets and concrete anchors instead of walls of prose. Put the high-level takeaways first (summary, quick episode picks and the copyable next-session prompt), then go into the deep dive covering coverage, pillar ratings and supporting details. Keep the main call to action focused on practical next steps and watching the recommended Superlinear episodes.
 
-1. **Your agent's verdict.** Open with a brief top-level summary anchored in one specific behavior and its consequence. A little affectionate humor is welcome when supported. Never invent quotes. Give credit for a good decision.
-2. **Watch and try.** Right after the summary, give a quick, scannable “if you watch this, it will help you with this” list. Pair each key improvement with the closest matching episode below, using the exact supplied clickable link (including any chapter start) and one punchy sentence on what watching it will help you with in this project and what to borrow. Group related improvements under a shared recommendation where appropriate. Avoid a generic playlist. If no episode directly covers the problem, explain the limits of the closest transferable lesson.
-3. **Your next session.** Keep this at a high level so the user can grab it right away before reading the full breakdown. Choose the highest-impact change based on observed friction, risk and effort. Supply a short, copyable prompt tailored to the user's next task and one observable way to tell whether it helped. Do not implement the suggestion.
-4. **Coverage.** Begin the deep dive here. Report project scope, coding-agent sources and connected environments checked (such as T3 Code and linked environments, Codex, Claude Code, Gemini CLI, Antigravity), chats reviewed versus discovered, date span if known, code inspected and material gaps. State when totals are unknown. Mark partial reviews prominently.
-5. **Your five pillars.** Use one compact table with all five names, rating out of five or insufficient evidence, question levels and confidence. Then give each pillar a short section with an evidenced strength, a concrete improvement or stretch experiment, and why each matters. Anchor every finding to the project. When evidence is insufficient, name what you could establish and ask a targeted question. Do not manufacture a weakness or penalize a deliberate tradeoff.
+1. **Your agent's verdict.** Open with 2–3 punchy sentences anchored in one specific behavior and its consequence. A little affectionate humor is welcome when supported. Never invent quotes. Give credit for a strong decision.
+2. **Watch and try.** Right after the verdict, give a scannable 2–4 item “watch this → helps with this” bullet list. Pair each key improvement with the closest matching episode below, using the exact supplied clickable link (including any chapter start) and one punchy sentence on what watching it will help you with in this project and what to borrow. Group related improvements under one pick when appropriate. Avoid a generic playlist. If no episode directly covers the problem, explain the limits of the closest transferable lesson.
+3. **Your next session.** Keep this compact so the user can copy it right away before reading the deep dive. Choose the single highest-impact change based on observed friction, risk and effort. Supply a short, copyable prompt tailored to the user's next task and one observable way to tell whether it helped. Do not implement the suggestion.
+4. **Coverage.** Begin the deep dive with a compact bulleted summary: project scope, coding-agent sources and connected environments checked (T3 Code and linked environments, Codex, Claude Code, Gemini CLI, Antigravity), chats reviewed versus discovered, date span if known, code inspected and material gaps. State when totals are unknown. Mark partial reviews prominently.
+5. **Your five pillars.** Start with one compact table listing all five pillars in order (`01. Intent & Guides`, `02. Guardrails`, `03. Orchestration & Tools`, `04. Verification & Sensors`, `05. Compounding & Feedback`), rating out of 5 or insufficient evidence, question levels and confidence. Then give each pillar a tight structured callout with **Strength**, **Next upgrade** (or stretch experiment) and **Why it matters**—1–2 crisp sentences each, anchored to the project. When evidence is insufficient, name what you could establish and ask one targeted question. Do not manufacture a weakness or penalize a deliberate tradeoff.
 
 Example of the desired specificity, using a fictional project:
 
-> **Verification.** You asked for a replay of a failed payment in the retry thread. That caught a duplicate receipt. The later timeout fix checked only the HTTP status in `tests/retry.test.ts`. On the next change, replay two requests with the same key and assert exactly one receipt. [EP16 · Model, promises and checker](https://youtu.be/8PUWVSrqZaE?t=558) shows how to turn that promise into a check.
+> **04. Verification & Sensors.**
+> - **Strength:** Asking for a replay of a failed payment in the retry thread caught a duplicate receipt before release.
+> - **Next upgrade:** The later timeout fix in `tests/retry.test.ts` checked only the HTTP status—replay two requests with the same idempotency key and assert exactly one receipt. [EP16 · Model, promises and checker](https://youtu.be/8PUWVSrqZaE?t=558) shows how to turn that promise into a check.
+> - **Why it matters:** A fast deterministic invariant catches duplicate charges automatically without manual re-testing.
 
 ## Superlinear learning guide
 
-Use the topic descriptions to choose the smallest useful intervention. Labels summarize topics. Chapter links begin at the relevant discussion.
+Use these curated episode chapters—organized by the five pillars—to choose the smallest useful intervention. Labels summarize topics; chapter links begin at the relevant discussion.
 
-- [EP01 · Spatial feedback · 04:06](https://youtu.be/b8O4KFCCCV8?t=246) · When text corrections keep missing the same detail, annotate the rendered result and translate the mark into a precise change.
-- [EP02 · Delegation tradeoffs · 17:06](https://youtu.be/_-Wl4du0alI?t=1026) · Decide whether a fresh subtask warrants another agent and the cost of passing context.
-- [EP02 · Independent review · 28:37](https://youtu.be/_-Wl4du0alI?t=1717) · Separate implementation from review and define what the reviewer must verify.
-- [EP03 · Earlier feedback · 01:42](https://youtu.be/SvTVNdA_k4I?t=102) · Move a recurring review correction closer to the edit that causes it.
-- [EP03 · Test oracles · 40:42](https://youtu.be/SvTVNdA_k4I?t=2442) · Give the agent a reference implementation or independent expected result.
-- [EP04 · Task-specific environments · 11:30](https://youtu.be/iXPxELQQCXk?t=690) · Give each task the context and checks that actually matter.
-- [EP04 · Permissions · 48:20](https://youtu.be/iXPxELQQCXk?t=2900) · Limit what a task can change when mistakes have broad consequences.
-- [EP05 · Handoffs · 24:28](https://youtu.be/XaeBYBcmTRE?t=1468) · Carry forward the goal, decisions and open questions when a session becomes noisy.
-- [EP06 · Design collaboration · 23:52](https://youtu.be/FoOMjRLC7Co?t=1432) · Compare visual directions and critique a concrete artifact before committing to code.
-- [EP07 · Recurring friction · 03:36](https://youtu.be/oDFQHf8TeGM?t=216) · Look across sessions for corrections that keep consuming human attention.
-- [EP07 · Real-device feedback · 34:02](https://youtu.be/oDFQHf8TeGM?t=2042) · Let the agent inspect behavior on the target device when simulation misses the problem.
-- [EP08 · Test hygiene · 02:25](https://youtu.be/F6SvBMkdikg?t=145) · Audit redundant checks while preserving distinct failure coverage.
-- [EP08 · Instruction maintenance · 37:54](https://youtu.be/F6SvBMkdikg?t=2274) · Revisit outdated rules and skills when the model or project changes.
+### 01. Intent & Guides
+- [EP01 · Spatial feedback · 04:06](https://youtu.be/b8O4KFCCCV8?t=246) · When text corrections keep missing the same detail, annotate the rendered result ("point, don't describe") and translate the mark into a precise change.
+- [EP06 · Design collaboration · 23:52](https://youtu.be/FoOMjRLC7Co?t=1432) · Compare visual directions and critique a concrete mockup or artifact before committing to code.
 - [EP09 · Planning interviews · 04:46](https://youtu.be/5TAaehxbkLw?t=286) · Talk through a rough idea and invite questions about unresolved choices before authorizing a build.
-- [EP10 · Routing decisions · 25:29](https://youtu.be/icujI6SX4Ko?t=1529) · Separate rules that ordinary code can handle from decisions needing a model.
-- [EP11 · Types, tests and proofs · 10:11](https://youtu.be/J2H0_5lFIQU?t=611) · Choose the least costly check that addresses the particular correctness risk.
-- [EP12 · Memory and scheduling · 07:21](https://youtu.be/l2PZADV-1-0?t=441) · Decide what an ongoing agent should remember and what should trigger it.
-- [EP13 · Faster checks · 06:28](https://youtu.be/Z3h0i_hrAPQ?t=388) · Select relevant tests without losing the coverage needed before release.
-- [EP14 · Durable execution · 07:06](https://youtu.be/BB84EzZjF3U?t=426) · Plan how long-running work will recover after interruption without repeating consequential actions.
-- [EP15 · Model drift · 08:16](https://youtu.be/yex-Xq0_orw?t=496) · Check whether the implementation still matches the behavior proved in a separate model.
-- [EP16 · Model, promises and checker · 09:18](https://youtu.be/8PUWVSrqZaE?t=558) · Specify transitions and look for counterexamples before coding a stateful workflow.
-- [EP17 · Measurement and faster tools](https://youtu.be/sMdkhMVh89U) · Identify expensive operations and challenge suspicious benchmark gains before choosing a rewrite.
-- [EP18 · Reference projects and autoresearch](https://youtu.be/UxOf6LAY0mQ) · Compare a reference approach with measured iterations against a stable baseline.
-- [EP19 · Creative latitude · 10:51](https://youtu.be/QXjUE517yLE?t=651) · Distinguish hard requirements from choices the agent can discover.
+- [EP18 · Reference projects and autoresearch](https://youtu.be/UxOf6LAY0mQ) · Give agents a concrete reference project or baseline and compare measured iterations against it.
 - [EP19 · Design comparison · 35:20](https://youtu.be/QXjUE517yLE?t=2120) · Ask for alternatives and tradeoffs before locking in the implementation.
-- [EP20 · Interactive design controls](https://youtu.be/_vETNF6W6Qk) · Replace repeated subjective adjustment requests with a small live control panel.
-- [EP21 · Engineering vocabulary](https://youtu.be/LodCVVSBKpM) · Name the technique or invariant you need and use precise examples to teach it.
-- [EP22 · Video as a specification · 01:19](https://youtu.be/P7RGjievRlw?t=79) · Use footage plus measurements to convey spatial relationships.
-- [EP22 · Creative roles · 13:13](https://youtu.be/P7RGjievRlw?t=793) · Compare one model working alone with separate creative direction and production.
+- [EP20 · Interactive design controls](https://youtu.be/_vETNF6W6Qk) · Replace repeated subjective adjustment requests with a small live control panel or jig.
+- [EP21 · Engineering vocabulary](https://youtu.be/LodCVVSBKpM) · Name the technique or invariant you need—even conceptually—and pair it with precise examples instead of relying on brittle prompt templates.
+- [EP22 · Video as a specification · 01:19](https://youtu.be/P7RGjievRlw?t=79) · Use footage plus measurements to convey spatial relationships and behavior prose misses.
+
+### 02. Guardrails
+- [EP03 · Earlier feedback · 01:42](https://youtu.be/SvTVNdA_k4I?t=102) · Turn a recurring review correction into a deterministic check right where the edit happens.
+- [EP04 · Permissions · 48:20](https://youtu.be/iXPxELQQCXk?t=2900) · Limit agent access to what the task actually needs when mistakes have broad consequences.
+- [EP08 · Instruction maintenance · 37:54](https://youtu.be/F6SvBMkdikg?t=2274) · Revisit and prune outdated rules and skills when the model or project changes.
+- [EP10 · Routing decisions · 25:29](https://youtu.be/icujI6SX4Ko?t=1529) · Enforce predictable rules with deterministic code, scripts or templates instead of hoping a model remembers prompt instructions.
+- [EP12 · Memory and scheduling · 07:21](https://youtu.be/l2PZADV-1-0?t=441) · Use explicit triggers, schedules and scoped state instead of hoping an ongoing agent remembers what to do.
+- [EP19 · Creative latitude · 10:51](https://youtu.be/QXjUE517yLE?t=651) · Distinguish hard requirements from choices the agent should stay free to discover.
+
+### 03. Orchestration & Tools
+- [EP02 · Independent review · 28:37](https://youtu.be/_-Wl4du0alI?t=1717) · Separate implementation from review—or put a trustworthy reviewer model over a stronger worker—and define what must be verified.
+- [EP14 · Durable execution · 07:06](https://youtu.be/BB84EzZjF3U?t=426) · Give long-running work durable execution so it recovers after interruption without repeating consequential actions.
+- [EP22 · Creative roles · 13:13](https://youtu.be/P7RGjievRlw?t=793) · Match specialized models and roles (such as creative direction vs. production, or multimodal models for video and images) instead of asking one model to do everything alone.
+
+### 04. Verification & Sensors
+- [EP03 · Test oracles · 40:42](https://youtu.be/SvTVNdA_k4I?t=2442) · Give the agent an independent expected result or reference oracle rather than letting it grade its own work.
+- [EP07 · Real-device feedback · 34:02](https://youtu.be/oDFQHf8TeGM?t=2042) · Give the agent eyes on the real target device or hardware when simulation misses the problem.
+- [EP08 · Test hygiene · 02:25](https://youtu.be/F6SvBMkdikg?t=145) · Audit and sanitize redundant tests while preserving distinct failure coverage.
+- [EP11 · Types, tests and proofs · 10:11](https://youtu.be/J2H0_5lFIQU?t=611) · Choose the fastest, most deterministic check that fits the correctness risk—from types and unit tests to property-based testing, fuzzing or formal proofs.
+- [EP13 · Faster checks · 06:28](https://youtu.be/Z3h0i_hrAPQ?t=388) · Practice strategic verification: run relevant tests fast and batch heavier CI checks without losing pre-release coverage.
+- [EP15 · Model drift · 08:16](https://youtu.be/yex-Xq0_orw?t=496) · Check whether the implementation still matches the behavior proved in a separate formal or state model.
+- [EP16 · Model, promises and checker · 09:18](https://youtu.be/8PUWVSrqZaE?t=558) · Specify state transitions and search for counterexamples before coding a stateful workflow.
+- [EP17 · Measurement and faster tools](https://youtu.be/sMdkhMVh89U) · Measure expensive operations directly and challenge suspicious benchmark gains before choosing a rewrite.
+
+### 05. Compounding & Feedback
+- [EP07 · Recurring friction · 03:36](https://youtu.be/oDFQHf8TeGM?t=216) · Audit coding-agent sessions for corrections that keep consuming human attention and turn them into durable workflow improvements.
+- *(When compounding a lesson into a check, pruned rule or measured reference loop, also pair with **EP03 · Earlier feedback**, **EP08 · Instruction maintenance** or **EP18 · Reference projects and autoresearch** above.)*
