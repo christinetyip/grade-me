@@ -12,7 +12,7 @@ Open a project conversation with substantial history, or a branch that keeps tha
 Use the Superlinear Builder Review skill at
 https://raw.githubusercontent.com/christinetyip/useful-agentic-coding-skills-for-2027/main/skills/superlinear-review/SKILL.md
 
-Review how I worked with you across all available chats and the codebase for this project. Rate each of the five pillars, cite concrete examples, and recommend relevant Superlinear episodes. Tell me what you couldn't access. End with one improvement I can try in my next session. Keep the review read-only and return it here.
+Review how I worked with you across all available project chats (including T3 Code and connected environments, Codex, Claude Code, Gemini CLI, Antigravity or other local session histories) and the codebase for this project. Lead with a summary, quick episode recommendations and one copyable improvement to try in my next session, then break down coverage, the five pillars and concrete examples. Tell me what you couldn't access. Keep the review read-only and return it here.
 ```
 
 If your agent can't open URLs, attach [SKILL.md](skills/superlinear-review/SKILL.md) directly. The file includes the complete rubric and a learning guide covering 22 [Superlinear episodes](https://www.youtube.com/@Superlinear_fm/videos).
@@ -31,6 +31,6 @@ Your agent rates each pillar from 1 to 5 when there is enough evidence. It repor
 
 ### Project history and privacy
 
-What the agent can review depends on the conversation history and project files it can access. You can provide selected project exports if earlier chats are missing. The optional [Python reader](skills/superlinear-review/scripts/project_chats.py) supports selected Codex and Claude Code JSONL formats. See the [usage instructions](skills/superlinear-review/SKILL.md#optional-jsonl-reader).
+What the agent can review depends on the conversation history and project files it can access. The skill searches project-scoped history across T3 Code (including connected environments), Codex, Claude Code, Gemini CLI, Antigravity and any user-supplied exports. The optional [Python reader](skills/superlinear-review/scripts/project_chats.py) indexes local project sessions across those tools without leaving your machine. See the [usage instructions](skills/superlinear-review/SKILL.md#optional-local-history-reader).
 
 The reader runs locally and makes no network calls. Your agent may send text to its model provider. Only use project material you have permission to share with that agent. Keep your conversations, source code and private review out of public issues and pull requests.
