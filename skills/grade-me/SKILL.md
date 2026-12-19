@@ -1,9 +1,9 @@
 ---
-name: superlinear-review
+name: grade-me
 description: Review how the human works with coding agents on a project. Use when asked for a Superlinear assessment, a five-pillar rating or coaching based on project chats and the codebase. Include specific strengths, practical improvements and linked Superlinear episodes. Ordinary code reviews are out of scope.
 ---
 
-# Superlinear Builder Review
+# grade-me
 
 Give the person who requested the review a private, evidence-based account of how they built this project with coding agents. Write to them as “you.” Lead with a moment they’ll recognize, quick episode picks and a change they can try in their very next session, then back it up with coverage, pillar ratings and detailed evidence. Respond in their language. All scoring guidance and episode links are in this file.
 

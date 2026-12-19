@@ -1,4 +1,0 @@
-interface:
-  display_name: "Superlinear Builder Review"
-  short_description: "Review how you build with coding agents across five pillars"
-  default_prompt: "Use $superlinear-review to review how I worked with coding agents across all available chats and files for this project. Rate the five pillars and give me evidence, improvements and linked Superlinear episodes."
